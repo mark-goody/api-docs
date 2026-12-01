@@ -34,6 +34,8 @@ For the complete guide to webhooks, visit the Webhooks page for the API you are 
 | **[order.canceled](/webhooks/events/order.canceled)**                         | When an order has been canceled.                                                                                         |
 | **[order.refunded](/webhooks/events/order.refunded)**                         | When an order has been refunded.                                                                                         |
 
+Every event above except `order.canceled` and `order.refunded` is also available as a Goody trigger on Zapier, so a Zap can react to it without a webhook endpoint of your own. See [Zapier](/automation-api/zapier).
+
 ## Setting up a new webhook
 
 ![](/images/new-webhooks.png)

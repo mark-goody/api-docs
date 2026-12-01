@@ -1,25 +1,97 @@
 ---
-title: "Automation API: Zapier"
+title: "Connect Goody to your other apps with Zapier"
 sidebarTitle: "Zapier"
-description: "Create automations without code using Zapier workflows"
+description: "Send Goody gifts and act on gift activity in your other apps with Zapier. Build a Zap from an AI tool like Claude, ChatGPT, or Cursor, or in the Zap editor."
+keywords: ["Goody Zapier", "Goody Zapier MCP", "Goody Zapier SDK", "Goody webhook trigger", "Goody gift automation", "schedule gifts", "deploy a Zap"]
 ---
 
-Zapier allows you to connect Goody to more than 5,000+ apps to build automations without code.
+**For developers and agents:** Goody on Zapier exposes Goody triggers, actions, and searches through the Zapier MCP server and the Zapier SDK, so an AI tool can build and deploy a Goody Zap that starts on a schedule, a webhook, or a Goody event.
 
-Some things you can do with Zapier:
+Zapier connects Goody to the other apps you use. A Zap can send a Goody gift when something happens in another app, such as a contact joining a HubSpot list. A Zap can also act on gift activity, such as posting in Slack when a recipient accepts a gift.
 
-- Send a gift when a contact is added to a HubSpot list, a new row is added to a Google sheet, or other triggers
-- Set up automatic rules for sending gifts for things like client anniversaries
-- Send a Slack message, add to a spreadsheet, and more when a gift is opened, accepted, shipped, or delivered
+You can build a Zap two ways: describe it to an AI tool you already use, or build it in the Zap editor on Zapier's website. Either way, the Zap runs on Zapier, so it keeps running after you close the conversation or the editor. Your existing Zaps keep running as they are.
 
-Goody provides several triggers and actions that you can use to connect Goody to the other apps you use.
+## What can a Goody Zap do?
 
-To get started, search for **Goody** when setting up an app as a trigger or action on Zapier.
+A Zap starts on a schedule, a webhook, or an app event, like a Goody gift being accepted. These Goody triggers, actions, and searches are available in Zapier:
 
-<Card title="Goody + Zapier documentation" icon="square-arrow-up-right" iconType="light" href="https://intercom.help/goody/en/collections/4264195-zapier">
-    Full documentation for Goody's Zapier app is available on Goody's help center.
-</Card>
+| Type | Name | What it does |
+| --- | --- | --- |
+| Trigger | Order Batch – Created | Starts when an order batch is created. |
+| Trigger | Order Batch – Completed | Starts when an order batch is complete and all of its orders exist. Use this for scheduled batches or batches with more than 10 recipients. |
+| Trigger | Order – Created | Starts when an order is created and is ready to be opened. |
+| Trigger | Order – Gift Opened | Starts when a recipient opens a gift. |
+| Trigger | Order – Gift Accepted | Starts when a recipient accepts a gift. |
+| Trigger | Order – Thank You Note Added | Starts when a recipient adds a thank you note after accepting. |
+| Trigger | Order – Shipped | Starts when an order starts shipping. |
+| Trigger | Order – Delivered | Starts when every shipment in an order is delivered. |
+| Action | Create Order Batch – Gift | Sends a gift to one or more recipients. |
+| Action | Cancel Order | Cancels an order by its ID. |
+| Search | Get Order by ID | Finds an order. |
+| Search | Get Order Batch by ID | Finds an order batch. |
+| Search | Get Orders in Order Batch | Lists the orders in an order batch. |
 
-<Card title="Sending a gift with Zapier" icon="paper-plane" iconType="light" href="https://intercom.help/goody/en/articles/7988881-sending-a-gift-with-zapier">
-    Learn how to send a gift with Goody's Zapier app.
+For the current list, see [Goody on Zapier](https://zapier.com/apps/goody/integrations).
+
+## Example Zaps
+
+**Send a gift when a contact joins a HubSpot list.** The HubSpot **New Contact in List** trigger starts the Zap. The Goody **Create Order Batch – Gift** action sends the contact a gift by email, using the contact's name and email from HubSpot. Goody returns the gift link, which a later step can add to the contact in HubSpot.
+
+**Tell your team when a gift is accepted.** The Goody **Order – Gift Accepted** trigger starts the Zap. The Slack **Send Channel Message** action posts the recipient's name in a sales channel.
+
+## How do I build a Goody Zap from an AI tool?
+
+Your AI tool builds the Zap. Zapier keeps it running after the conversation ends.
+
+<Steps>
+  <Step title="Add Zapier to your AI tool">
+    Connect Zapier to Claude or ChatGPT, or add Zapier to Cursor. For other AI tools, follow the [Zapier MCP quickstart](https://docs.zapier.com/mcp/get-started/quickstart).
+  </Step>
+  <Step title="Connect Goody in Zapier">
+    Zapier handles the login for each app you connect, so you don't give those credentials to your AI tool. When you connect Goody, Zapier asks for your Goody API key. To create one, see [Create an API key](/automation-api/authentication#create-an-api-key).
+  </Step>
+  <Step title="Describe the Zap">
+    Tell your AI tool what should start the Zap and what each step should do. For example:
+
+    ```text
+    Build a Zap: when a contact is added to my "Closed won" HubSpot list,
+    send them a Goody gift by email with Create Order Batch – Gift, from
+    "Acme Sales", using product ID [your product ID]. Then post the gift
+    link in my #sales Slack channel.
+    ```
+
+    Your AI tool shows you the plan, tests it, and asks before it deploys the Zap.
+  </Step>
+</Steps>
+
+To check whether your Zapier account can build Zaps from an AI tool, and what it costs, see Zapier's guide to [building Zaps from an AI tool](https://help.zapier.com/hc/en-us/articles/48391476448141).
+
+<Tip>
+  To test a Zap before it sends real gifts, connect Goody with an API key from a [Goody sandbox account](/automation-api/authentication). Sandbox and production accounts are separate.
+</Tip>
+
+## How do I build a Goody Zap in the Zap editor?
+
+1. In Zapier, create a new Zap.
+2. In the trigger or action step, search for **Goody** and select it.
+3. Connect your Goody account with your Goody API key.
+4. Choose a Goody trigger, action, or search, and set up the remaining steps.
+
+For step-by-step help, see [Send a gift with Zapier](https://goody.kustomer.help/en_us/send-a-gift-with-zapier-H18jCC_yGg) and [Send large order batches with Zapier](https://goody.kustomer.help/en_us/sending-large-order-batches-with-zapier-B13ERCu1Gg).
+
+## How is this different from the Goody MCP server?
+
+The [Goody MCP server](/mcp/overview) lets your AI tool work in Goody directly: find a gift, write the card, see the price, and send it after you confirm. It can also set up autogifts for birthdays, work anniversaries, and onboarding, which Goody sends on its own once you activate them.
+
+Zapier connects Goody to your other apps and runs the Zaps you build, on a schedule, a webhook, or an app event.
+
+## For developers
+
+- **Zapier MCP** is a hosted MCP server at `https://mcp.zapier.com/api/v1/connect` (Streamable HTTP, OAuth). Most AI tools connect from inside the tool. Others can create a server at [mcp.zapier.com](https://mcp.zapier.com).
+- **Zapier SDK** (TypeScript): `npm install @zapier/zapier-sdk`. See the [Zapier SDK reference](https://docs.zapier.com/sdk/reference).
+- To deploy a Zap from code or an agent, see [Build a workflow](https://docs.zapier.com/mcp/get-started/build-a-workflow).
+- Goody's own [webhooks](/webhooks/overview) cover the same order events as the Goody triggers, for when you'd rather receive them in your own service.
+
+<Card title="Get started with Goody on Zapier" icon="bolt" href="https://zapier.com/apps/goody/integrations">
+  See Goody's triggers, actions, and ready-made Zaps on Zapier.
 </Card>

@@ -191,7 +191,7 @@ You can access the list of shipments under the `shipments` field. Note that for 
     If this gift was swapped by the recipient. Swapping allows a recipient to select another product or products, which replaces the `cart`. The original products are saved to `original_cart`.
   </ResponseField>
   <ResponseField name="order_batch_id" type="string<uuid>">
-    On Goody for Business, all orders are attached to a order batch, which is a collection of one or more orders.
+    On Goody for Business, all orders are attached to an order batch, which is a collection of one or more orders.
   </ResponseField>
   <ResponseField name="amounts" type="object" required>
     Costs in USD cents (i.e. $1.00 = 100). If the order was swapped, `amounts` displays the most recent amounts (i.e. post-swap).

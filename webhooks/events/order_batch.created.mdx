@@ -1,7 +1,7 @@
 ---
 Title: "Event: order_batch.created"
 sidebarTitle: "order_batch.created"
-description: "Emitted when a order batch is created in the organization."
+description: "Emitted when an order batch is created in the organization."
 ---
 
 **For non-scheduled order batches,** for order batches with 10 or fewer recipients, the `order_batch.created` event will contain all of the orders for each recipient. For order batches with more than 10 recipients, order creation happens asynchronously, and the `order_batch.completed` event is emitted immediately after the orders are created.
@@ -343,7 +343,7 @@ description: "Emitted when a order batch is created in the organization."
           If this gift was swapped by the recipient. Swapping allows a recipient to select another product or products, which replaces the `cart`. The original products are saved to `original_cart`.
         </ResponseField>
         <ResponseField name="order_batch_id" type="string<uuid>">
-          On Goody for Business, all orders are attached to a order batch, which is a collection of one or more orders.
+          On Goody for Business, all orders are attached to an order batch, which is a collection of one or more orders.
         </ResponseField>
         <ResponseField name="amounts" type="object" required>
           Costs in USD cents (i.e. $1.00 = 100). If the order was swapped, `amounts` displays the most recent amounts (i.e. post-swap).
@@ -510,7 +510,7 @@ description: "Emitted when a order batch is created in the organization."
       </Expandable>
     </ResponseField>
     <ResponseField name="is_scheduled_send" type="boolean">
-      Whether this order batch was set up as a scheduled send. This stays as `true` after the scheduled send is complete. To determine if the order batch is scheduled to be sent for the future, check if `status` is `pending` and `scheduled_send_on` is in the future. When a order batch is scheduled, orders are only created on the scheduled send date.
+      Whether this order batch was set up as a scheduled send. This stays as `true` after the scheduled send is complete. To determine if the order batch is scheduled to be sent for the future, check if `status` is `pending` and `scheduled_send_on` is in the future. When an order batch is scheduled, orders are only created on the scheduled send date.
     </ResponseField>
     <ResponseField name="scheduled_send_on" type="string<date-time>">
       The date and time the order batch is scheduled to be sent. This will be `null` if the order batch is not a scheduled send. This field remains after the scheduled send completes. ISO 8601, UTC.
@@ -519,7 +519,7 @@ description: "Emitted when a order batch is created in the organization."
       The date and time the order batch is set to expire. ISO 8601, UTC.
     </ResponseField>
     <ResponseField name="send_method" type="string">
-      The method for sending a order batch. Currently, the only supported send method is `link_multiple_custom_list` which specifies that a link should be created for each order, but no email should automatically be sent to the recipient. Allowed value: `link_multiple_custom_list`
+      The method for sending an order batch. Currently, the only supported send method is `link_multiple_custom_list` which specifies that a link should be created for each order, but no email should automatically be sent to the recipient. Allowed value: `link_multiple_custom_list`
     </ResponseField>
     <ResponseField name="batch_name" type="string">
       An internal name for the order batch, falling back to an auto-generated batch name. Not displayed to recipients.

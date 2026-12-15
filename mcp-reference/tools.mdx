@@ -1,75 +1,160 @@
 ---
 title: "Tool reference"
 sidebarTitle: "Tools"
-description: "The 28 tools the Goody MCP server exposes, grouped by area, with the permission each one requires."
+description: "Every tool the Goody MCP server exposes, grouped by area, with the permission each one requires."
 ---
 
-The server exposes 28 tools. Each is named `goody_<resource>_<verb>` and requires one of three permissions — **Read**, **Write**, or **Send gifts** (see [Authentication](/mcp/authentication)). Select a tool for its parameters, returns, and a worked `prompt → tool call → result` example.
+Each tool is named `goody_<resource>_<verb>` and requires one of three permissions: **Read**, **Write**, or **Send gifts** (see [Authentication](/mcp/authentication)). Your assistant only sees the tools your connection's permissions allow. Tools with a detail page link to their parameters, returns, and a worked `prompt → tool call → result` example.
+
+Some features are part of a paid Goody plan, as they are in the web app. Their tools are listed for everyone, and if your plan doesn't include the feature, the tool says why and how to get it. Plan requirements are noted under each section. For a feature-level overview, see [Capabilities](/mcp-reference/capabilities).
 
 ## Account & workspaces
 
 | Tool | Permission | Description |
 |---|---|---|
-| [`goody_me_get`](/mcp-reference/tools/me-get) | Read | Get the connected account's profile and the server's current time. |
-| [`goody_workspaces_list`](/mcp-reference/tools/workspaces-list) | Read | List the workspaces you can gift from. |
+| [`goody_me_get`](/mcp-reference/tools/me-get) | Read | Get the connected account and the server's current time. |
+| [`goody_workspaces_list`](/mcp-reference/tools/workspaces-list) | Read | List the workspaces you can gift from. Every tool that changes something needs a workspace from here. |
+| [`goody_payment_methods_list`](/mcp-reference/tools/payment-methods-list) | Read | List saved cards, Goody Balance, and Corporate Account (display names only, never card numbers). |
+| `goody_balance_receipts_list` | Read | List the receipts charged to your Goody Balance, newest first. |
+| `goody_themes_list` | Read | List the gift branding a workspace can use: colors, logos, and card font. |
+| [`goody_feedback_create`](/mcp-reference/tools/feedback-create) | Write | Send your feedback about Goody to the Goody team. Never charges. |
 
-## Discover gifts & cards
+Custom branding (colors, logo, card font) needs a Pro or Team plan.
 
-| Tool | Permission | Description |
-|---|---|---|
-| [`goody_products_search`](/mcp-reference/tools/products-search) | Read | Search the catalog by intent, budget, and filters (up to 5 matches). |
-| [`goody_products_get`](/mcp-reference/tools/products-get) | Read | Retrieve full detail for a single product. |
-| [`goody_collections_list`](/mcp-reference/tools/collections-list) | Read | List curated gift collections. |
-| [`goody_gift_of_choice_list`](/mcp-reference/tools/gift-of-choice-list) | Read | List "let them pick" Gift of Choice options, optionally budget-framed. |
-| [`goody_cards_list`](/mcp-reference/tools/cards-list) | Read | List greeting cards, filterable by occasion. |
-
-## Contacts
+## Discover gifts
 
 | Tool | Permission | Description |
 |---|---|---|
-| [`goody_contacts_search`](/mcp-reference/tools/contacts-search) | Read | Search workspace contacts by name or email. |
-| [`goody_contacts_get`](/mcp-reference/tools/contacts-get) | Read | Retrieve a single contact, with event dates. |
-| [`goody_contacts_create`](/mcp-reference/tools/contacts-create) | Write | Add a workspace contact. |
-| [`goody_contacts_update`](/mcp-reference/tools/contacts-update) | Write | Update an existing contact. |
-| [`goody_contact_lists_list`](/mcp-reference/tools/contact-lists-list) | Read | List contact lists. |
-| [`goody_contact_lists_create`](/mcp-reference/tools/contact-lists-create) | Write | Create a contact list, optionally with members. |
+| [`goody_products_search`](/mcp-reference/tools/products-search) | Read | Search the catalog by intent, budget, and filters: 5 matches by default, up to 25. Shows a product picker in clients that support widgets. |
+| [`goody_products_get`](/mcp-reference/tools/products-get) | Read | Get full detail for one product, including variants and shipping restrictions. |
+| `goody_product_categories_list` | Read | List catalog categories, to scope a product search to one. |
+| `goody_personalized_picks_list` | Read | Get gift picks for one specific person from their name and email. Shows a product picker in clients that support widgets. |
+| [`goody_gift_of_choice_list`](/mcp-reference/tools/gift-of-choice-list) | Read | List Gift of Choice options, where the recipient picks and you set the amount. |
+| [`goody_collections_list`](/mcp-reference/tools/collections-list) | Read | List a workspace's gift collections, each with a `product_id` you can send. |
+| `goody_gift_plans_preview` | Read | Plan gifts for a group or season: options, send-by dates, steps, and a cost estimate. Available during the holiday season. |
 
-## Messages
+## Cards & messages
 
 | Tool | Permission | Description |
 |---|---|---|
+| [`goody_cards_list`](/mcp-reference/tools/cards-list) | Read | List greeting cards, including your workspace's custom cards, filterable by occasion. Shows a card picker in clients that support widgets. |
+| `goody_card_occasions_list` | Read | List the occasion names the card filter accepts. |
 | [`goody_messages_generate`](/mcp-reference/tools/messages-generate) | Read | Draft three card-message options for an occasion. |
 
-## Payment methods
-
-| Tool | Permission | Description |
-|---|---|---|
-| [`goody_payment_methods_list`](/mcp-reference/tools/payment-methods-list) | Read | List saved payment methods, Goody Balance, and Corporate Account (display names only — never card numbers). |
+Custom and branded cards need a Pro or Team plan.
 
 ## Send & track gifts
 
 | Tool | Permission | Description |
 |---|---|---|
-| [`goody_order_batches_preview`](/mcp-reference/tools/order-batches-preview) | Write | Build a shareable preview link and price a gift that hasn't been sent. The confirmation step. |
-| [`goody_order_batches_price`](/mcp-reference/tools/order-batches-price) | Write | Estimate the full price of a gift. A quick estimate; needs Write because it builds a draft order (see [Authentication](/mcp/authentication)). |
-| [`goody_order_batches_create`](/mcp-reference/tools/order-batches-create) | Send gifts | Send a gift. Requires explicit confirmation of the price. |
-| [`goody_order_batches_list`](/mcp-reference/tools/order-batches-list) | Read | List past gift batches. |
-| [`goody_order_batches_get`](/mcp-reference/tools/order-batches-get) | Read | Retrieve a single gift batch. |
-| [`goody_orders_list`](/mcp-reference/tools/orders-list) | Read | List individual orders, optionally within a batch. |
-| [`goody_orders_cancel`](/mcp-reference/tools/orders-cancel) | Write | Cancel a single order the recipient hasn't accepted yet. |
+| [`goody_order_batches_price`](/mcp-reference/tools/order-batches-price) | Write | Estimate the full price of a gift, from products or a saved template. Needs Write because it builds a draft order (see [Authentication](/mcp/authentication)). |
+| [`goody_order_batches_preview`](/mcp-reference/tools/order-batches-preview) | Write | Build a shareable preview link and price for a gift that hasn't been sent. The confirmation step. |
+| [`goody_order_batches_create`](/mcp-reference/tools/order-batches-create) | Send gifts | Send a gift by link, email, or direct shipping, now or scheduled. Requires explicit confirmation. |
+| [`goody_order_batches_list`](/mcp-reference/tools/order-batches-list) | Read | List past gift batches, with filters. |
+| [`goody_order_batches_get`](/mcp-reference/tools/order-batches-get) | Read | Get one gift batch in full. |
+| `goody_order_batches_archive` | Write | Archive a sent batch to tidy your list. Nothing is canceled. |
+| `goody_order_batches_unarchive` | Write | Restore an archived batch. |
+| [`goody_orders_list`](/mcp-reference/tools/orders-list) | Read | List individual orders, optionally within one batch. |
+| [`goody_orders_cancel`](/mcp-reference/tools/orders-cancel) | Write | Cancel one order the recipient hasn't accepted yet. Cannot be undone. |
+
+Some send options follow your plan, as in the web app: global shipping, sending the gift email from Gmail, custom branding, and custom cards need a Pro or Team plan; attaching a gift form needs a Team plan. Meeting requests need a connected Calendly or HubSpot meetings calendar.
+
+## Smart Links
+
+| Tool | Permission | Description |
+|---|---|---|
+| `goody_smart_links_preview` | Read | Compose a Smart Link and show its claim limit, restrictions, and estimated total. Creates nothing. |
+| `goody_smart_links_create` | Send gifts | Create the Smart Link from its preview: one link many people can each claim a gift from. |
+
+Smart Links need a Team plan.
+
+## Templates
+
+| Tool | Permission | Description |
+|---|---|---|
+| `goody_templates_list` | Read | Find saved gift templates you own or can use, optionally including Goody catalog templates. |
+| `goody_templates_get` | Read | Read one template in full, with the version to price, preview, or send from it. |
+| `goody_templates_create` | Write | Create a private template with a name and a message, From name, or card. |
+| `goody_templates_update` | Write | Edit a template you own: name, card, message, From name, gift bag, and send settings. Settings follow your plan, as in the web app. |
+| `goody_templates_clone` | Write | Copy a template you can read into your own templates. |
+| `goody_templates_archive` | Write | Archive a template you own. |
+
+## Collections
+
+| Tool | Permission | Description |
+|---|---|---|
+| `goody_collections_search` | Read | Find collections to manage, including drafts and archived ones. |
+| `goody_collections_get` | Read | Read a collection's published version and its draft. |
+| `goody_collections_create` | Write | Start a new, empty collection draft. |
+| `goody_collections_update` | Write | Edit the draft's settings: title, subtitle, shipping, top-up, and multiple-select options. |
+| `goody_collections_clone` | Write | Duplicate a collection into a new draft. |
+| `goody_collections_archive` | Write | Archive a collection so it can't be used for new sends. Gifts already sent keep working. |
+| `goody_collections_unarchive` | Write | Restore an archived collection. |
+| `goody_collection_header_images_list` | Read | List the header images a collection can use. |
+| `goody_collection_categories_create` | Write | Add up to 10 categories to a draft. |
+| `goody_collection_categories_update` | Write | Rename a category or move it. |
+| `goody_collection_categories_remove` | Write | Remove a category from a draft. |
+| `goody_collection_products_list` | Read | List the products in a draft, by category. |
+| `goody_collection_products_add` | Write | Add products to a draft, into a category of your choice. |
+| `goody_collection_products_remove` | Write | Take a product out of one category or out of the collection. |
+| `goody_collection_products_reorder` | Write | Move a product within its category. |
+| `goody_collections_publish_preview` | Read | Show what publishing the draft would change, and who it affects. Changes nothing. |
+| `goody_collections_publish` | Send gifts | Publish the draft. Needs Send gifts because it can raise the budget of gifts already sent. |
+
+## Gift forms
+
+| Tool | Permission | Description |
+|---|---|---|
+| `goody_custom_forms_list` | Read | Find the gift forms you can attach in a workspace. |
+| `goody_custom_forms_get` | Read | Read one form's questions and sharing. |
+| `goody_custom_forms_create` | Write | Create a form of questions recipients answer when they accept a gift. |
+| `goody_custom_forms_update` | Write | Edit a form you own: questions, name, and sharing. |
+| `goody_custom_forms_archive` | Write | Archive a form you own. It can't be restored. |
+
+Gift forms need a Team plan.
+
+## Swag
+
+| Tool | Permission | Description |
+|---|---|---|
+| `goody_swag_catalog_search` | Read | Search blank swag to design on, or your saved swag products. |
+| `goody_swag_catalog_get` | Read | Get one swag item: colors, sizes, print areas, and lead time. |
+| `goody_swag_artwork_list` | Read | List your saved logos and artwork. |
+| `goody_swag_artwork_get` | Read | Get one saved artwork and whether it's ready to use. |
+| `goody_swag_artwork_uploads_create` | Write | Start uploading a new image, from a client that can send a file (such as a terminal). |
+| `goody_swag_artwork_uploads_finalize` | Write | Finish the upload and save the image to your artwork. |
+| `goody_swag_designs_create` | Write | Start a design on a blank, or from swag you already saved. |
+| `goody_swag_designs_get` | Read | Read a design as it stands now. |
+| `goody_swag_designs_update` | Write | Change a design's colors and the artwork on it. Returns print-quality findings. |
+| `goody_swag_designs_archive` | Write | Discard an unsaved design. |
+| `goody_swag_proofs_create` | Write | Render digital mockups of a design, for every color. |
+| `goody_swag_proofs_get` | Read | Check a mockup proof and get each color's images. |
+| `goody_swag_designs_publish` | Write | Save a reviewed design as a product in your account. Sends and charges nothing. |
+| `goody_swag_publications_get` | Read | Check a save and when the product is ready to send. |
+
+## Contacts & lists
+
+| Tool | Permission | Description |
+|---|---|---|
+| [`goody_contacts_search`](/mcp-reference/tools/contacts-search) | Read | Search workspace contacts by name or email. |
+| [`goody_contacts_get`](/mcp-reference/tools/contacts-get) | Read | Get one contact, with event dates. |
+| [`goody_contacts_create`](/mcp-reference/tools/contacts-create) | Write | Add a workspace contact. |
+| [`goody_contacts_update`](/mcp-reference/tools/contacts-update) | Write | Update an existing contact. |
+| [`goody_contact_lists_list`](/mcp-reference/tools/contact-lists-list) | Read | List contact lists. |
+| [`goody_contact_lists_create`](/mcp-reference/tools/contact-lists-create) | Write | Create a contact list, optionally with members. |
+| `goody_contact_list_members_list` | Read | See who is on a list, and who has the birthday or work anniversary an autogift needs. |
+| `goody_contact_list_memberships_update` | Write | Add people to or remove them from a list you built. A list with active autogifts also needs Send gifts and your confirmation. |
 
 ## Autogifts
 
 | Tool | Permission | Description |
 |---|---|---|
 | [`goody_autogift_rules_list`](/mcp-reference/tools/autogift-rules-list) | Read | List autogift rules. |
-| [`goody_autogift_rules_create`](/mcp-reference/tools/autogift-rules-create) | Send gifts | Create a recurring autogift — clone a past send or build from scratch (always created paused). |
+| `goody_autogift_rules_get` | Read | Read one rule in full. |
+| [`goody_autogift_rules_create`](/mcp-reference/tools/autogift-rules-create) | Send gifts | Create a recurring autogift by cloning a past send or building one from scratch. Always created paused. |
 | [`goody_autogift_rules_preview`](/mcp-reference/tools/autogift-rules-preview) | Read | Preview a paused rule's gift and per-send cost before activating. |
-| [`goody_autogift_rules_activate`](/mcp-reference/tools/autogift-rules-activate) | Send gifts | Activate a paused autogift rule. |
-| [`goody_autogift_rules_pause`](/mcp-reference/tools/autogift-rules-pause) | Write | Pause an active autogift rule. |
+| `goody_autogift_rules_update` | Write | Edit a birthday or work anniversary rule: card, message, From name, recipients, and settings. Editing an active rule also needs Send gifts. |
+| [`goody_autogift_rules_activate`](/mcp-reference/tools/autogift-rules-activate) | Send gifts | Activate a paused rule. |
+| [`goody_autogift_rules_pause`](/mcp-reference/tools/autogift-rules-pause) | Write | Pause an active rule. |
 
-## Feedback
-
-| Tool | Permission | Description |
-|---|---|---|
-| [`goody_feedback_create`](/mcp-reference/tools/feedback-create) | Write | Send the user's feedback about Goody to the Goody team. Never charges. |
+Autogifting is part of the Team plan.

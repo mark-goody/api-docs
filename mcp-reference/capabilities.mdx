@@ -6,37 +6,63 @@ description: "What the Goody MCP server can do today, what it can't do yet, and 
 
 A candid map of the Goody MCP server's surface — what works today, the current limits, and where it's headed. For the exact tools, see the [tool reference](/mcp-reference/tools).
 
+Which tools your assistant sees depends on the permissions you granted when you connected (**Read**, **Write**, **Send gifts** — see [Authentication](/mcp/authentication)). Features that are part of a paid Goody plan work through the MCP server exactly as they do in the web app: if your plan doesn't include one, the assistant tells you why and how to get it.
+
 ## What you can do today
 
 <AccordionGroup>
   <Accordion title="Discover gifts & cards" icon="gift">
-    - Search the catalog by intent, budget, and occasion — up to 5 curated matches per search.
-    - Retrieve full detail for a single product (description, shipping, alcohol status, US state restrictions).
+    - Search the catalog by intent, budget, and occasion, or browse it by category. In clients that show interactive widgets, such as Claude, results appear in a product picker.
+    - Get **personalized picks** for one specific person from their name and email.
+    - Retrieve full detail for a single product (description, shipping, alcohol status, US state restrictions, variants).
     - Browse curated **collections** and send one (each published collection carries a `product_id` you send like any product).
     - Offer a **Gift of Choice** the recipient picks themselves, optionally framed to a budget.
-    - List Goody greeting cards and filter them by occasion.
+    - Browse greeting cards by occasion in an interactive card picker, including your workspace's **custom and branded cards** (Pro and Team plans).
     - Draft card-message options for an occasion.
+    - **Plan holiday or group gifting**: get a plan with send-by dates, steps, and a cost estimate for the season.
   </Accordion>
   <Accordion title="Preview, send & track gifts" icon="paper-plane">
     - **Preview a gift before sending** — get a shareable link to the assembled gift (card, message, products) plus the full price, without charging or sending.
-    - Price a gift in full (subtotal, shipping, estimated tax) — free and repeatable.
-    - Send a gift three ways: a **gift link** you share yourself, an **email** with the gift link, or **direct shipping** to a mailing address — after explicit price confirmation.
-    - **Schedule a send** for a future date (up to 3 months out).
-    - Send to a saved contact or an ad-hoc recipient (name + email).
+    - Price a gift in full (subtotal, shipping, estimated tax) — free and repeatable, even before you've picked recipients.
+    - Send a gift three ways: a **gift link** you share yourself, an **email** with the gift link, or **direct shipping** to a mailing address — after explicit confirmation of the gift, total, and payment method.
+    - In clients that support confirmation forms, confirm a send, a collection publish, a Smart Link, or a cancellation with one click in a Goody form instead of typing yes.
+    - **Schedule a send** for a future date — up to 3 months out, or 12 months when every item lets the recipient choose (such as a Gift of Choice).
+    - Send to saved contacts or ad-hoc recipients (name + email or phone).
     - **International delivery** when the recipient is abroad (US is the default).
-    - Send **gift cards** and other catalog products; recipients can swap their gift unless you disable it.
-    - Pay with a saved card, your **Goody Balance**, or a **Corporate Account**.
-    - Review past gift batches and individual orders, and **cancel** an order the recipient hasn't accepted yet.
+    - Send **gift cards** and other catalog products; recipients can swap their gift unless you disable it, and can top up to a pricier gift if you allow it.
+    - Add a **meeting request** (Calendly or HubSpot meetings) to a gift — optional or required before the recipient accepts.
+    - Attach a **gift form** with questions recipients answer when they accept (Team plan).
+    - Apply your **branding** — colors, logo, and card font (Pro and Team plans).
+    - Deliver the gift email from **your own Gmail** and notify the recipient in **Slack**, once those are connected to your Goody account.
+    - Choose direct-send options: notify the recipient or keep it a surprise, hide gift details, and preselect variants per recipient.
+    - Pay with a saved card, your **Goody Balance**, or a **Corporate Account**, and list your Balance receipts.
+    - Review past gift batches and individual orders, archive or restore a batch, and **cancel** an order the recipient hasn't accepted yet.
+  </Accordion>
+  <Accordion title="Smart Links" icon="link">
+    - Create a **Smart Link**: one shareable link that many people can each claim a gift from, up to a limit you set (Team plan).
+    - Restrict who can claim (by email domain) and require approval for each claim.
+    - Preview the claim limit, restrictions, and estimated total before the link is created.
+  </Accordion>
+  <Accordion title="Templates & collections" icon="layer-group">
+    - List, read, create, edit, duplicate, and archive saved **gift templates** — products, card, message, From name, send settings, meeting request, form, branding, and Smart Link restrictions — and send from a template.
+    - Create, edit, duplicate, archive, and restore **collections**: add, remove, and reorder products; create, rename, and remove categories; pick a header image; then preview and publish the draft.
+  </Accordion>
+  <Accordion title="Swag" icon="shirt">
+    - Search the swag catalog and your saved swag products.
+    - Use saved logos and artwork, or upload a new image from a client that can send a file (such as a terminal).
+    - Design swag on a blank — placement, print area, and colors — with print-quality findings called out before you save.
+    - Get digital **mockup proofs** for every color before saving.
+    - Save the design as a product in your account, then price and send it like any other gift.
   </Accordion>
   <Accordion title="Manage contacts" icon="address-book">
     - Search, retrieve, create, and update workspace contacts.
-    - Create and list contact lists for group sends and automations.
+    - Create and list contact lists, see who's on a list, and add or remove people.
   </Accordion>
   <Accordion title="Automate recurring gifts" icon="repeat">
-    - Create a recurring **autogift** two ways: clone a gift you've already sent, or build one from scratch (cart + card + message + payment).
+    - Create a recurring **autogift** two ways: clone a gift you've already sent, or build one from scratch (cart + card + message + payment). Autogifting is part of the Team plan.
     - Triggers: birthday, work anniversary, and employee onboarding.
     - **Preview** a rule's gift and per-send cost before activating it.
-    - List, activate, and pause autogift rules. Rules are always created paused.
+    - List, read, edit, activate, and pause autogift rules — change the card, message, From name, recipients, and a Gift of Choice amount. Rules are always created paused.
   </Accordion>
   <Accordion title="Account & workspaces" icon="user">
     - Identify the connected account and the server's current time.
@@ -47,32 +73,45 @@ A candid map of the Goody MCP server's surface — what works today, the current
 
 ## Can it do…?
 
-A quick reference for the questions that come up most. "Not yet" means it's on the roadmap; "No" means it's out of scope for the Goody MCP server.
+A quick reference for the questions that come up most. "Not yet" means it's on the roadmap; "In the web app" means it stays there by design.
 
 | Question | Today | Notes |
 |---|---|---|
 | Send a gift without an address | ✅ Yes | Gift link or email; the recipient enters their own address. |
-| **Ship directly to a known address** | ✅ Yes | `direct_send` ships the physical product to a mailing address you provide. US addresses today. |
+| **Ship directly to a known address** | ✅ Yes | `direct_send` ships the physical product to a mailing address you provide. US addresses, or abroad where international direct send is on for your account. |
 | **Preview the exact gift before sending** | ✅ Yes | Returns a shareable link to the assembled, not-yet-sent gift plus its full price — nothing is charged. |
-| **Schedule a gift for a future date** | ✅ Yes | Up to 3 months out. |
+| Price a gift before choosing recipients | ✅ Yes | Quotes one gift; add recipients for the full total. |
+| **Schedule a gift for a future date** | ✅ Yes | Up to 3 months out; 12 months when every item is the recipient's choice. |
 | Gift of Choice (recipient picks) | ✅ Yes | Optionally budget-framed. |
+| Personalized gift picks for one person | ✅ Yes | From the recipient's name and email. |
 | Send a **gift card** | ✅ Yes | Gift-card products live in the catalog — search for them like any product. (Distinct from greeting cards.) |
 | Browse **& send collections** | ✅ Yes | List curated collections and send one via its `product_id` — the recipient picks from it, like a Gift of Choice. |
-| **Create** a gift collection | ⏳ Not via MCP | Build collections in Goody for Business; the MCP server lists and sends them, but doesn't create them. |
-| **Autogifts** (recurring) | ✅ Yes | Birthday / work anniversary / onboarding; clone a past send or build from scratch; created paused. |
+| **Create and edit** collections | ✅ Yes | Products, categories, header image, theme; preview and publish the draft. |
+| **Create and edit** gift templates | ✅ Yes | And send from a saved template. |
+| **Smart Links** (reusable, multi-claim links) | ✅ Yes | Team plan. Set the claim limit, email-domain restrictions, and approval when you create it. |
+| Change a Smart Link after it's created | ⏳ Not yet | Edit its claim limit, approvers, or domains in the web app. |
+| **Swag** / branded merch | ✅ Yes | Design on a blank, review mockups, save it as a product, and send it. |
+| Bulk or custom swag quotes | ⏳ Not yet | Request a quote for sales-assisted swag in the web app. |
+| Upload a logo from any client | ⏳ Partly | Works from clients that can send a file (such as a terminal); otherwise use saved artwork or upload on the web. |
+| **Autogifts** (recurring) | ✅ Yes | Birthday / work anniversary / onboarding; created paused; Team plan. |
+| Edit an autogift rule | ✅ Yes | Card, message, From name, recipients, and a Gift of Choice amount. |
+| Change which products an autogift sends | ⏳ Not yet | Change the products in the web app. |
+| **Meeting requests** on gifts | ✅ Yes | Needs a connected Calendly or HubSpot meetings calendar; one-off meeting links need Goody Pro. |
+| **Gift forms** (questions recipients answer) | ✅ Yes | Create and manage forms, and attach one to a send or template. Team plan. |
+| Custom / **branded** cards | ✅ Yes | Your workspace's custom cards are listed alongside Goody's (Pro and Team plans). Upload new card artwork in the web app. |
+| Visual card and product pickers in the chat | ✅ Yes | In clients that show interactive widgets, such as Claude; other clients get a text list with links. |
+| Branding (colors, logo, card font) | ✅ Yes | Pro and Team plans. |
 | **Global shipping** | ✅ Yes | US is the default — say the recipient is international and it enables global delivery. |
 | **Pay from Goody Balance or Corporate Account** | ✅ Yes | Alongside saved cards. (Balance-paid gifts require an expiration date.) |
+| Balance receipts | ✅ Yes | List the receipts charged to your Goody Balance. |
 | **Cancel a sent gift** | ✅ Yes | Per order, while the recipient hasn't accepted it yet — releases the hold and refunds any applied credit. |
+| Send the gift email from **Gmail** | ✅ Yes | Once Gmail is connected to your Goody account. |
+| Notify recipients in **Slack** | ✅ Yes | When your organization has Goody's Slack integration. |
+| Connect Gmail, Slack, a calendar, or an HR system | 🌐 In the web app | Each needs its own sign-in, so connect it once in Goody. |
 | **Use from a script, Zapier, or cron job** | ✅ Yes | Mint a personal MCP token (no browser OAuth needed) and connect headlessly. |
 | **Run fully autonomously** (no human at send) | ✅ Yes | Via a token scoped to Send gifts; bounded by your daily spend limit. See [the gifting flow](/mcp/gifting-flow#automatic-&-agentic-sends). |
-| Manage contacts & lists | ✅ Yes | Search, create, update; build lists. |
+| Manage contacts & lists | ✅ Yes | Search, create, update; build lists and add or remove members. |
 | Apply **promo / referral / signup credit** | ⏳ Not yet | Automatic account credit isn't applied to gifts sent through the Goody MCP server yet. (Paying from your Goody **Balance** or **Corporate Account** is supported — see above.) |
-| **Calendly** / meeting-request gifts | ⏳ Not yet | Can't attach a meeting requirement to a gift through the Goody MCP server yet. |
-| Custom / **branded** cards | ⏳ Not yet | Only Goody's standard greeting cards are listed today. |
-| Visual card preview inside the chat | ⏳ Not yet | Greeting cards are presented as named, clickable links today; an inline card picker is coming. |
-| **Smart Links** (reusable, multi-claim links) | ⏳ Not via MCP | Smart Links are a Goody feature — they're just not exposed as an MCP tool yet. Sends here target specific recipients (link, email, or direct ship). |
-| **Swag** / branded merch on demand | ❌ No | Not available through the Goody MCP server. |
-| Send from **Gmail** | ❌ No | Goody's Gmail integration is a separate product; the Goody MCP server is independent of it. |
 | Gift from **another user's** Goody account | ❌ No | The Goody MCP server acts only as the signed-in user, within workspaces they belong to. |
 
 ## Coming soon
@@ -82,10 +121,8 @@ A quick reference for the questions that come up most. "Not yet" means it's on t
   we're actively exploring. They may change.
 </Note>
 
-- A visual card preview and picker inside the conversation.
-- Smarter card discovery, so natural occasion language ("onboarding", "new parent") finds the right card.
-- Access to your workspace's custom and branded cards.
-- Richer, recipient-aware gift suggestions.
-- Meeting-request (Calendly-style) settings on gifts.
+- Quote requests for bulk and custom swag.
+- Editing a Smart Link after it's created.
+- Changing the products an autogift rule sends.
 - Applying account credit (promo / referral / signup) to gifts sent through the Goody MCP server.
 - One-click connect via the Claude Connectors Directory — rolling out; for now, add Goody as a [custom connector](/mcp/connect).

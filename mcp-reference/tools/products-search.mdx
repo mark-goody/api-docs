@@ -1,12 +1,12 @@
 ---
 title: "goody_products_search"
 sidebarTitle: "products_search"
-description: "Search Goody's catalog by intent, budget, and filters — returns up to 5 curated matches."
+description: "Search Goody's catalog by intent, budget, and filters — returns 5 curated matches by default, up to 25."
 ---
 
 **Permission:** `Read` · **Workspace:** not required (global catalog)
 
-Searches Goody's product catalog and returns up to **5** candidate products. There's no pagination — to refine, call again with tighter filters. This is the discovery half of the gifting flow.
+Searches Goody's product catalog and returns **5** candidate products by default, or up to 25 with `limit`. There's no pagination — to refine, call again with tighter filters. This is the discovery half of the gifting flow.
 
 Most results are fixed-price SKUs. Some are a **Gift of Choice** (`price_type` `variable`, `is_flex_gift` true): the recipient picks from a curated set and the sender funds any amount within `[price_min, price_max]`. To list Gifts of Choice directly, use [`goody_gift_of_choice_list`](/mcp-reference/tools/gift-of-choice-list).
 
@@ -33,13 +33,17 @@ Most results are fixed-price SKUs. Some are a **Gift of Choice** (`price_type` `
 </ParamField>
 
 <ParamField body="category_id" type="string">
-  UUID of a Goody category. Advanced — usually omitted.
+  UUID of a Goody category, from `goody_product_categories_list`. Scopes the search to that category.
+</ParamField>
+
+<ParamField body="limit" type="integer" default="5">
+  How many products to return, at most 25 (higher values are clamped). Pass more when the user wants a set, such as 10 for a collection.
 </ParamField>
 
 ## Returns
 
 <ResponseField name="products" type="object[]">
-  Up to 5 matching products.
+  Matching products: 5 by default, up to `limit`.
   <Expandable title="product">
     <ResponseField name="id" type="string">Product UUID — pass as `product_id` to [`goody_products_get`](/mcp-reference/tools/products-get), [`goody_order_batches_preview`](/mcp-reference/tools/order-batches-preview), or [`goody_order_batches_create`](/mcp-reference/tools/order-batches-create).</ResponseField>
     <ResponseField name="name" type="string">Product name.</ResponseField>

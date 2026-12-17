@@ -222,7 +222,7 @@ The most important thing in the response is the order object. The `orders_previe
 ]
 ```
 
-If you always send single orders or fewer than 10 orders at once, great! You can use this array without having to make another request. But if you send more than 10 orders at once, you can also hit the [`/order_batches/:id/orders`](../../goody-api-openapi.json/paths/~1v1~1order_batches~1{id}~1orders) endpoint to paginate through the rest of your orders.
+If you always send single orders or fewer than 10 orders at once, great! You can use this array without having to make another request. But if you send more than 10 orders at once, you can also hit the [`/order_batches/:id/orders`](/api-reference/order-batches/retrieve-orders-for-an-order-batch) endpoint to paginate through the rest of your orders.
 
 In the order object, there are a few fields to point out:
 
@@ -232,7 +232,7 @@ In the order object, there are a few fields to point out:
 
 Congratulations – you've sent a gift!
 
-For more information on the order batch send endpoint, [visit the doc](/api-reference/~1v1~1order_batches).
+For more information on the order batch send endpoint, [visit the doc](/api-reference/order-batches/create-an-order-batch).
 
 ## Next steps
 
